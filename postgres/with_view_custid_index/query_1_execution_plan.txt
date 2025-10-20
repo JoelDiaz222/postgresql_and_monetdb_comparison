@@ -1,0 +1,20 @@
+EXPLAIN ANALYZE (SELECT DISTINCT SERIESID FROM VIEW WHERE CUSTID = 1);
+                                                              QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------
+ Unique  (cost=22.81..22.83 rows=5 width=10) (actual time=0.088..0.094 rows=1.00 loops=1)
+   Buffers: shared hit=7
+   ->  Sort  (cost=22.81..22.82 rows=5 width=10) (actual time=0.086..0.087 rows=5.00 loops=1)
+         Sort Key: seriesid
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=7
+         ->  Bitmap Heap Scan on view  (cost=4.33..22.75 rows=5 width=10) (actual time=0.069..0.077 rows=5.00 loops=1)
+               Recheck Cond: (custid = 1)
+               Heap Blocks: exact=5
+               Buffers: shared hit=7
+               ->  Bitmap Index Scan on idx_view_custid  (cost=0.00..4.33 rows=5 width=0) (actual time=0.028..0.028 rows=5.00 loops=1)
+                     Index Cond: (custid = 1)
+                     Index Searches: 1
+                     Buffers: shared hit=2
+ Planning Time: 0.152 ms
+ Execution Time: 0.120 ms
+(16 rows)

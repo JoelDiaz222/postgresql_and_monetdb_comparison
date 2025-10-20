@@ -1,0 +1,12 @@
+EXPLAIN ANALYZE (SELECT COUNT(*) FROM VIEW WHERE CUSTID = 1);
+                                                QUERY PLAN
+----------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1042.01..1042.02 rows=1 width=8) (actual time=3.626..3.627 rows=1.00 loops=1)
+   Buffers: shared hit=417
+   ->  Seq Scan on view  (cost=0.00..1042.00 rows=5 width=0) (actual time=0.757..3.617 rows=5.00 loops=1)
+         Filter: (custid = 1)
+         Rows Removed by Filter: 49995
+         Buffers: shared hit=417
+ Planning Time: 0.087 ms
+ Execution Time: 3.659 ms
+(8 rows)

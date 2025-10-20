@@ -1,0 +1,16 @@
+EXPLAIN ANALYZE (SELECT DISTINCT SERIESID FROM VIEW WHERE CUSTID = 1);
+                                                   QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------
+ Unique  (cost=1042.06..1042.08 rows=5 width=10) (actual time=3.459..3.465 rows=1.00 loops=1)
+   Buffers: shared hit=417
+   ->  Sort  (cost=1042.06..1042.07 rows=5 width=10) (actual time=3.457..3.458 rows=5.00 loops=1)
+         Sort Key: seriesid
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=417
+         ->  Seq Scan on view  (cost=0.00..1042.00 rows=5 width=10) (actual time=0.743..3.433 rows=5.00 loops=1)
+               Filter: (custid = 1)
+               Rows Removed by Filter: 49995
+               Buffers: shared hit=417
+ Planning Time: 0.118 ms
+ Execution Time: 3.500 ms
+(12 rows)

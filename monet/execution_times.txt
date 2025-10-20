@@ -1,0 +1,21 @@
+\t performance
+
+Query 1:
+SELECT DISTINCT seriesID FROM "View" WHERE custID = 1;
+1 tuple
+sql:0.062 opt:0.147 run:1.328 clk:1.204 ms
+
+Query 2:
+SELECT * FROM Customer;
+10000 tuples
+sql:0.059 opt:0.250 run:0.911 clk:2.756 ms
+
+Query 3:
+SELECT COUNT(*) FROM "View" WHERE custID = 1;
+1 tuple
+sql:0.052 opt:0.125 run:0.735 clk:0.914 ms
+
+Query 4:
+SELECT custID, COUNT(seriesID) FROM "View" GROUP BY custID;
+10000 tuples
+sql:0.046 opt:0.149 run:1.634 clk:2.108 ms

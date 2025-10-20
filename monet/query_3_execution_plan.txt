@@ -1,0 +1,48 @@
+EXPLAIN SELECT COUNT(*) FROM "View" WHERE custID = 1;
++-----------------------------------------------------------------------------------------------------------------------------+
+| mal                                                                                                                         |
++=============================================================================================================================+
+| function user.main():void;                                                                                                  |
+|     X_1:void := querylog.define("explain select count(*) from \"View\" where custid = 1;":str, "default_pipe":str, 12:int); |
+| barrier X_74:bit := language.dataflow();                                                                                    |
+|     X_4:int := sql.mvc();                                                                                                   |
+|     X_5:bat[:oid] := sql.tid(X_4:int, "sys":str, "View":str);                                                               |
+|     X_8:bat[:int] := sql.bind(X_4:int, "sys":str, "View":str, "custid":str, 0:int);                                         |
+|     X_17:bat[:oid] := algebra.thetaselect(X_8:bat[:int], X_5:bat[:oid], 1:int, "==":str);                                   |
+|     X_20:lng := aggr.count(X_17:bat[:oid]);                                                                                 |
+| exit X_74:bit;                                                                                                              |
+|     X_22:int := sql.resultSet("sys.%1":str, "%1":str, "bigint":str, 63:int, 0:int, 7:int, X_20:lng);                        |
+| end user.main;                                                                                                              |
+| # inline                               0 actions 2 usecs                                                                    |
+| # remap                                0 actions 2 usecs                                                                    |
+| # costModel                            1 actions 2 usecs                                                                    |
+| # coercions                            0 actions 5 usecs                                                                    |
+| # aliases                              1 actions 6 usecs                                                                    |
+| # evaluate                             0 actions 4 usecs                                                                    |
+| # emptybind                            1 actions 6 usecs                                                                    |
+| # deadcode                             2 actions 4 usecs                                                                    |
+| # pushselect                           0 actions 9 usecs                                                                    |
+| # aliases                              1 actions 2 usecs                                                                    |
+| # for                                  0 actions 1 usecs                                                                    |
+| # dict                                 0 actions 3 usecs                                                                    |
+| # mitosis                              0 actions 9 usecs                                                                    |
+| # mergetable                           0 actions 6 usecs                                                                    |
+| # aliases                              0 actions 0 usecs                                                                    |
+| # constants                            0 actions 4 usecs                                                                    |
+| # commonTerms                          0 actions 11 usecs                                                                   |
+| # projectionpath                       0 actions 1 usecs                                                                    |
+| # deadcode                             0 actions 2 usecs                                                                    |
+| # matpack                              0 actions 0 usecs                                                                    |
+| # reorder                              1 actions 8 usecs                                                                    |
+| # dataflow                             1 actions 9 usecs                                                                    |
+| # querylog                             0 actions 1 usecs                                                                    |
+| # multiplex                            0 actions 1 usecs                                                                    |
+| # generator                            0 actions 2 usecs                                                                    |
+| # candidates                           1 actions 0 usecs                                                                    |
+| # deadcode                             0 actions 2 usecs                                                                    |
+| # postfix                              0 actions 3 usecs                                                                    |
+| # profiler                             0 actions 0 usecs                                                                    |
+| # garbageCollector                     1 actions 5 usecs                                                                    |
+| # 30 optimizers 139 usecs                                                                                                   |
++-----------------------------------------------------------------------------------------------------------------------------+
+42 tuples

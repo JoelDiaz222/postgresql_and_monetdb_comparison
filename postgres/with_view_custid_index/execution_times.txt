@@ -1,0 +1,27 @@
+Query 1:
+SELECT DISTINCT SERIESID FROM VIEW WHERE CUSTID = 1;
+Averages over 100 runs:
+    avg planning time = 0.665 ms
+    avg execution time = 0.154 ms
+    avg total time = 0.819 ms
+
+Query 2:
+SELECT * FROM CUSTOMER;
+Averages over 100 runs:
+    avg planning time = 0.464 ms
+    avg execution time = 1.287 ms
+    avg total time = 1.752 ms
+
+Query 3:
+SELECT COUNT(*) FROM VIEW WHERE CUSTID = 1;
+Averages over 100 runs:
+    avg planning time = 0.735 ms
+    avg execution time = 0.199 ms
+    avg total time = 0.934 ms
+
+Query 4:
+SELECT CUSTID, COUNT(SERIESID) FROM VIEW GROUP BY CUSTID;
+Averages over 100 runs:
+    avg planning time = 0.432 ms
+    avg execution time = 10.846 ms
+    avg total time = 11.279 ms
